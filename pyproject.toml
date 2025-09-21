@@ -1,0 +1,31 @@
+[tool.poetry]
+name = "goit-pythonweb-hw-10"
+version = "0.1.0"
+description = "FastAPI Contacts REST API with Auth, Email Verify, Avatar, Rate Limit"
+authors = ["Your Name <you@example.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.115.0"
+uvicorn = {extras = ["standard"], version = "^0.30.6"}
+sqlalchemy = "^2.0.35"
+asyncpg = "^0.29.0"
+pydantic = "^2.9.2"
+pydantic-settings = "^2.6.1"
+alembic = "^1.13.3"
+python-dotenv = "^1.0.1"
+python-jose = {extras = ["cryptography"], version = "^3.3.0"}
+passlib = {extras = ["bcrypt"], version = "^1.7.4"}
+fastapi-mail = "^1.4.1"
+redis = "^5.0.8"
+fastapi-limiter = "^0.1.6"
+cloudinary = "^1.41.0"
+python-multipart = "^0.0.9"
+
+[tool.poetry.group.dev.dependencies]
+httpx = "^0.27.2"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
