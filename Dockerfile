@@ -1,22 +1,18 @@
 FROM python:3.11-slim
-
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 POETRY_VIRTUALENVS_CREATE=false
 WORKDIR /app
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential \
-    libpq-dev \
-    curl \
- && rm -rf /var/lib/apt/lists/*
+RUN pip install --upgrade pip && pip install poetry
 
-ENV POETRY_VERSION=1.8.3
-RUN pip install --no-cache-dir "poetry==${POETRY_VERSION}"
-ENV POETRY_VIRTUALENVS_CREATE=false
-
-COPY pyproject.toml poetry.lock* /app/
+COPY pyproject.toml README.md ./
 RUN poetry install --no-interaction --no-ansi --no-root
 
-COPY . /app
+COPY src src
+COPY alembic.ini alembic.ini
+COPY alembic alembic
+COPY docs docs
 
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+RUN poetry install --no-interaction --no-ansi --no-root
+
+EXPOSE 8000
+CMD ["poetry", "run", "uvicorn", "app.main:app", "--app-dir", "src", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]
